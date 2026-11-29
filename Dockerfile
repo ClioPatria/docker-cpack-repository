@@ -39,7 +39,7 @@ RUN	cd /srv/cliopatria/cpack/swish && \
 
 # Running
 
-copy health.sh health.sh
+COPY health.sh health.sh
 HEALTHCHECK --interval=30s --timeout=2m --start-period=1m CMD /health.sh
 
 COPY start-cliopatria.sh /srv/start-cliopatria.sh
