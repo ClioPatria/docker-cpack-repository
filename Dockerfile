@@ -9,11 +9,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN     sed -i -e 's/# en_GB.UTF-8 UTF-8/en_GB.UTF-8 UTF-8/' /etc/locale.gen && \
         locale-gen
-ENV     LC_ALL en_GB.UTF-8
-ENV     LANG en_GB.UTF-8
-ENV     LANGUAGE en_GB:en
+ENV     LC_ALL=en_GB.UTF-8
+ENV     LANG=en_GB.UTF-8
+ENV     LANGUAGE=en_GB:en
 
-ENV	CLIOPATRIA_VERSION a0b30a5e5ca7cd9adbea0cba98faca097e67600e
+ENV	CLIOPATRIA_VERSION=a0b30a5e5ca7cd9adbea0cba98faca097e67600e
 RUN     mkdir -p /srv && cd /srv && \
 	git clone https://github.com/ClioPatria/ClioPatria.git && \
 	cd ClioPatria && \
@@ -44,8 +44,8 @@ HEALTHCHECK --interval=30s --timeout=2m --start-period=1m CMD /health.sh
 
 COPY start-cliopatria.sh /srv/start-cliopatria.sh
 
-ENV CLIOPATRIA_DATA /srv/cliopatria/data
-ENV CLIOPATRIA_HOME /srv/cliopatria
+ENV CLIOPATRIA_DATA=/srv/cliopatria/data
+ENV CLIOPATRIA_HOME=/srv/cliopatria
 VOLUME ${CLIOPATRIA_DATA}
 WORKDIR ${CLIOPATRIA_HOME}
 
