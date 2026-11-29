@@ -24,6 +24,17 @@ Install `fcgiwrap` using
 
     apt install fcgiwrap
 
+Edit `/etc/default/fcgiwrap` with this to pass $HOME
+
+    ENV_VARS="PATH='$PATH' HOME=/var/www"
+
+Enable git access using this.  Unfortunately it seems we can only
+opt-out completely rather than for a directory and its children.
+
+    cd /var/www
+	sudo bash
+	# HOME=/var/www git config --global --add safe.directory "*"
+
 ## Notes
 
 There is a bit of a bootstrapping problem here.   `data` cannot be reconstructed easily.

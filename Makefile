@@ -3,7 +3,11 @@ VOLUME=$(shell pwd)/data
 PORT=3020
 
 PUBLISH=--publish=${PORT}:3020
-DOPTS=${PUBLISH} -v ${VOLUME}:/srv/cliopatria/data
+# Normal use is ~250Mb.  Without a limit a runaway server takes down
+# the whole host (global OOM on oehoe, Nov 28 2026).  No swap, so
+# memory-swap = memory.
+LIMIT=--memory=2g --memory-swap=2g
+DOPTS=${PUBLISH} ${LIMIT} -v ${VOLUME}:/srv/cliopatria/data
 IMG=cliopatria
 SRV=cliopatria
 
